@@ -10,14 +10,14 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-// 一个判断函数是否成功返回的宏定义（若失败需要goto cleanup）
-#define __TRY(expr)                                                            \
-    do {                                                                       \
-        if (!expr) {                                                           \
-            SDL_Log("SDL Error at %s:%d:%s", __FILE__, __LINE__,               \
-                    SDL_GetError());                                           \
-            goto cleanup;                                                      \
-        }                                                                      \
-    } while (0)
+// 判断是否成功返回
+#define SDL_TRY(expr)                                                          \
+  do {                                                                         \
+    if (!expr) {                                                               \
+      SDL_Log("SDL Error:%s", SDL_GetError());                                 \
+      goto cleanup;                                                            \
+    }                                                                          \
+    SDL_Log("%s Init Succeeded ", #expr);                                      \
+  } while (0)
 
 #endif
