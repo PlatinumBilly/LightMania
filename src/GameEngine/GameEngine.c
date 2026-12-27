@@ -1,17 +1,16 @@
 #include "include/GameEngine/GameEngine.h"
+#include "SDL3/SDL_render.h"
 #include "include/GameLoop.h"
 #include "include/base.h"
 
 void ProgrameInit(GameEngine *e) {
-  SDL_TRY(SDL_Init(SDL_INIT_VIDEO));
-  e->data.window = SDL_CreateWindow("Hello", 800, 600, 0);
-  SDL_TRY(e->data.window);
-  e->data.render = SDL_CreateRenderer(e->data.window, "software");
-  SDL_TRY(e->data.render);
-  SDL_TRY(TTF_Init());
+  SDL_TRYWithoutReturn(SDL_Init(SDL_INIT_VIDEO));
+  SDL_TRY(SDL_CreateWindow("LightMania", 800, 600, 0), e->data.window);
+  SDL_TRY(SDL_CreateRenderer(e->data.window, "opengl"), e->data.render);
+  SDL_TRYWithoutReturn(TTF_Init());
   e->data.font = TTF_OpenFont("/usr/share/fonts/TTF/JetBrainsMono-Regular.ttf",
                               16); // 该字体仅作为临时测试使用
-  SDL_TRY(e->data.font);
+  SDL_TRYWithoutReturn(e->data.font);
   SDL_StartTextInput(e->data.window);
   return;
 cleanup:

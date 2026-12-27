@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 4.0.0)
 set(CMAKE_EXPORT_COMPILE_COMMANDS on)
 project(LightMania VERSION 0.1.0 LANGUAGES C)
 
-set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD 17)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 
 add_subdirectory(extern/SDL EXCLUDE_FROM_ALL)
@@ -17,6 +17,7 @@ target_sources(LightMania PRIVATE
     src/GameEngine/GameEngine.c
     src/GameLoop.c
     src/RenderText/RenderText.c
+    src/Note_Mgr.c
 )
 
 #开启严格警告（省一些麻烦，被某些神秘小Bug恶心到了）
