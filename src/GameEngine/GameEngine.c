@@ -36,7 +36,7 @@ void DestroyEngine(GameEngine *e) {
   e = NULL;
 }
 
-GameEngine *createEngine() {
+GameEngine *createEngine(void) {
   GameEngine *e = calloc(1, sizeof(GameEngine));
   e->Init = ProgrameInit;
   e->Exit = ProgrameExit;

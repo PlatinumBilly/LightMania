@@ -6,8 +6,8 @@
 #define MAX_NOTE 256
 
 struct Note_t {
-  int x;
-  double y;
+  float x;
+  float y;
   int beat;
   int bar;
   double target_time;

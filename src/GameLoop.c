@@ -9,9 +9,7 @@ static bool ProgrameRunning = true;
 
 void GameLoop(GameEngine *e) {
   Note_Mgr_t *mgr = NoteMgr_create();
-  mgr->note_list[0] = (Note_t){.x = 200, .beat = 1, .bar = 2};
-  mgr->note_list[1] = (Note_t){.x = 200, .beat = 2, .bar = 2};
-  mgr->note_list[2] = (Note_t){.x = 200, .beat = 3, .bar = 3};
+
   NoteMgr_load_note(mgr);
   while (ProgrameRunning) {
     SDL_SetRenderDrawColor(e->data.render, 255, 255, 255, 255);
@@ -22,7 +20,7 @@ void GameLoop(GameEngine *e) {
         ProgrameRunning = false;
       }
     }
-    SDL_Delay(1);
+    SDL_Delay(100);
     mgr->current_time += 1;
     SDL_SetRenderDrawColor(e->data.render, 0, 0, 0, 255);
     // update every note
@@ -32,6 +30,7 @@ void GameLoop(GameEngine *e) {
     SDL_RenderLine(e->data.render, 800, JUDGE_LINE_Y, 0, JUDGE_LINE_Y);
     // Render notes
     RenderText(e, 300, 100, "current_time:%.2f", mgr->current_time);
+    RenderText(e, 400, 200, "note_list[0].y = %f", mgr->note_list[0].y);
     NoteMgr_render_note(mgr, e);
     SDL_RenderPresent(e->data.render);
     SDL_Delay(20);
